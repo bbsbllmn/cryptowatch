@@ -69,7 +69,7 @@ new_coins as (
     from enriched e
     join first_seen f on f.coin_id = e.coin_id and f.first_seen_date = e.snapshot_date
     cross join meta
-    where e.snapshot_date > meta.baseline_date
+    where date_diff(e.snapshot_date, meta.baseline_date, day) >= {{ var('trending_warmup_days') }}
 ),
 
 unioned as (
